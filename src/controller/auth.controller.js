@@ -42,7 +42,6 @@ const userRegister = async (req, res) => {
   });
 };
 
-
 /**
  * - User Login controller
  * - POST api/auth/login
@@ -76,7 +75,7 @@ const userRegister = async (req, res) => {
 
 //   res.status(201).json({
 //     message: "ok",
-//     user: { id: user._id, email: user.email, name: user.name },    
+//     user: { id: user._id, email: user.email, name: user.name },
 //   })
 // };
 
@@ -110,10 +109,11 @@ const userLogin = async (req, res) => {
   return res.status(200).json({
     message: "ok",
     user: { id: user._id, email: user.email, name: user.name },
+    token: token,
   });
 };
 
 module.exports = {
   userRegister,
-  userLogin
+  userLogin,
 };
